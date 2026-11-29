@@ -89,10 +89,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 
 footer{text-align:center;padding:30px 0 40px;color:var(--mu);font-size:14px}
 footer b{color:var(--ac);font-weight:800}
 .badge{display:inline-block;margin-top:10px;font-size:11px;padding:2px 12px;border-radius:20px;background:var(--bd)}
+.al{background:var(--ac2);border:1px solid var(--ac);border-radius:16px;padding:12px 18px;margin-bottom:12px;font-weight:700;font-size:14px}.al.late{border-color:var(--dg);color:var(--dg);background:var(--card)}
+.star{position:absolute;z-index:3;top:10px;inset-inline-start:10px;background:rgba(8,14,26,.6);color:#fff;border:0;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:17px;display:grid;place-items:center}.star.on{color:#ffd24a}
+.bars .rw{display:flex;align-items:center;gap:8px;font-size:12px;margin:7px 0}.bars .lb{width:78px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bars .tr2{flex:1;height:10px;background:var(--bg);border-radius:6px;overflow:hidden}.bars .tr2 i{display:block;height:100%;background:linear-gradient(90deg,#b8893b,#e0b562);border-radius:6px}
+.lg{font-size:12px;color:var(--mu);border-top:1px dashed var(--bd);padding:5px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pf{display:none}
+@media print{body>*:not(#dv){display:none!important}#dv{position:static!important;background:none!important;display:block!important;padding:0!important}.noprint,.mh button,.gal button{display:none!important}.md{box-shadow:none!important;max-width:none!important}.pf{display:block;text-align:center;margin-top:18px;color:#555;font-size:13px}}
 </style>
 </head>
 <body>
-<header><div class="w"><div class="brand"><div class="logo">🏢</div><div><h1>مدير العقارات</h1><p>أرشفة العقارات وإدارة العملاء في مكان واحد</p></div></div></div></header>
+<header style="position:relative"><button class="btn o sm" type="button" onclick="theme()" title="الوضع الليلي" style="position:absolute;top:16px;inset-inline-end:16px;color:#fff;border-color:rgba(255,255,255,.35)">🌓</button><div class="w"><div class="brand"><div class="logo">🏢</div><div><h1>مدير العقارات</h1><p>أرشفة العقارات وإدارة العملاء في مكان واحد</p></div></div></div></header>
 
 <main class="w">
 <div class="tr">
@@ -106,8 +113,10 @@ footer b{color:var(--ac);font-weight:800}
 <div class="st"><i>🔑</i><div><b id="s3">0</b><span>للإيجار</span></div></div>
 <div class="st"><i>📐</i><div><b id="s4">0</b><span>متوسط المساحة م²</span></div></div>
 <div class="st" id="s5w"><i>👥</i><div><b id="s5">0</b><span>العملاء</span></div></div>
+<div class="st" id="s6w"><i>💰</i><div><b id="s6">0</b><span>عمولات هذا الشهر (ج)</span></div></div>
 </div>
 
+<div id="al"></div>
 <section id="pv">
 <div class="pane"><div class="g">
 <div class="sr" style="grid-column:span 2"><label>بحث شامل</label><span>🔍</span><input id="q" placeholder="اسم، موقع، أي صفة، ملاحظات..." oninput="renderP()"></div>
@@ -117,6 +126,7 @@ footer b{color:var(--ac);font-weight:800}
 <div><label>أقصى سعر</label><input id="fPrice" type="number" min="0" oninput="renderP()"></div>
 <div><label>الترتيب</label><select id="srt" onchange="renderP()"><option value="n">الأحدث</option><option value="pa">السعر: الأقل</option><option value="pd">السعر: الأعلى</option><option value="aa">المساحة: الأصغر</option><option value="ad">المساحة: الأكبر</option></select></div>
 </div><div class="hint" id="rng"></div></div>
+<div class="pane" id="an"></div>
 <div class="bar"><span id="cnt"></span><button class="btn o sm" type="button" onclick="clr()">مسح الفلاتر</button></div>
 <div class="cards" id="list"></div>
 </section>
@@ -130,7 +140,7 @@ footer b{color:var(--ac);font-weight:800}
 
 <footer>
 <div>تصميم المهندس <b>محمود سلامة</b></div>
-<div style="margin-top:10px"><button class="btn o sm" type="button" onclick="share()">📋 نسخ رابط الموقع</button></div>
+<div class="row" style="justify-content:center"><button class="btn o sm" type="button" onclick="share()">📋 نسخ رابط الموقع</button></div><div class="row" id="tools" style="justify-content:center"><button class="btn o sm" type="button" onclick="expP()">⬇️ تصدير العقارات Excel</button><button class="btn o sm" type="button" onclick="expC()">⬇️ تصدير العملاء Excel</button><button class="btn o sm" type="button" onclick="backup()">💾 نسخة احتياطية</button><button class="btn o sm" type="button" onclick="$('rf').click()">📥 استرجاع</button><input type="file" id="rf" accept=".json" hidden onchange="restore(this)"></div>
 <span class="badge" id="mode"></span>
 </footer>
 </main>
@@ -148,6 +158,7 @@ footer b{color:var(--ac);font-weight:800}
 <div><label>المساحة (م²)</label><input id="area" type="number" min="0"></div>
 <div><label>السعر</label><input id="price" type="number" min="0"></div>
 </div>
+<div class="sec">🔒 بيانات خاصة (لا تظهر لغيرك)</div><div class="g"><div><label>اسم المالك</label><input id="ownN"></div><div><label>رقم المالك</label><input id="ownP" type="tel" dir="ltr"></div><div><label>نسبة العمولة %</label><input id="comm" type="number" min="0" step="0.1"></div><div><label>العميل (عند البيع/التأجير)</label><select id="buyer"></select></div></div>
 <div class="sec">صفات إضافية</div><div id="custom"></div>
 <button class="btn o sm" type="button" onclick="addCu()">＋ إضافة صفة (الدور، الغرف، التشطيب...)</button>
 <div class="sec">صور العقار</div><div class="th" id="th"></div>
@@ -166,6 +177,8 @@ footer b{color:var(--ac);font-weight:800}
 </div>
 <div class="sec">ما الذي يطلبه العميل؟</div>
 <textarea id="cre" rows="3" placeholder="مثال: شقة 3 غرف في التجمع، دور أرضي أو ثاني، تشطيب سوبر لوكس"></textarea>
+<div class="sec">📅 موعد المتابعة القادم</div><input id="cfu" type="date">
+<div class="sec">📝 سجل المتابعة</div><div class="cu"><input id="cln" placeholder="اكتب ملاحظة (عاين الشقة، طلب خصم...)"><button class="btn o sm" type="button" onclick="addLog()">إضافة</button></div><div id="clg"></div>
 <div class="sec">مواصفات للمطابقة مع العقارات (اختياري)</div>
 <div class="g">
 <div><label>النوع المطلوب</label><select id="cty"><option value="">أي نوع</option><option>شقة</option><option>مبنى</option><option>أرض</option><option>فيلا</option><option>محل</option><option>مكتب</option></select></div>
@@ -176,33 +189,43 @@ footer b{color:var(--ac);font-weight:800}
 </div></div>
 
 <script>
-var data={p:[],c:[]},LSK={p:"re_items_v1",c:"re_clients_v1"},cols={p:null,c:null},T="p",editId=null,editC=null,canEdit=true,imgs=[],assets=null,gi=0,cur=null;
+var data={p:[],c:[],o:[]},LSK={p:"re_items_v1",c:"re_clients_v1",o:"re_owners_v1"},cols={p:null,c:null,o:null},T="p",editId=null,editC=null,canEdit=true,imgs=[],clog=[],assets=null,gi=0,cur=null,cmId=null;
 var IC={"شقة":["🏠","#e3f0ff"],"مبنى":["🏢","#ece6ff"],"أرض":["🌴","#e2f5e9"],"فيلا":["🏡","#fff0dc"],"محل":["🛍️","#ffe6ea"],"مكتب":["💼","#e6f2f4"]};
 var SC={"جديد":"s-n","متابعة":"s-f","تم التعاقد":"s-d","ملغي":"s-x"};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(n){return Number(n).toLocaleString("ar-EG")}
-function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2200)}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2400)}
 function safe(u){return /^(data:image\/|\/_blob\/|https:\/\/)/.test(u)?u:""}
 function dg(p){return String(p||"").replace(/\D/g,"")}
 function wa(p){var d=dg(p);if(d.indexOf("00")===0)d=d.slice(2);else if(d.charAt(0)==="0")d="20"+d.slice(1);return d}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function dstr(t){return new Date(t).toLocaleDateString("ar-EG")}
 function lsLoad(k){try{data[k]=JSON.parse(localStorage.getItem(LSK[k])||"[]")}catch(e){data[k]=[]}}
 function lsSave(k){try{localStorage.setItem(LSK[k],JSON.stringify(data[k]))}catch(e){}}
 async function put(k,o){try{if(cols[k]){await cols[k].doc(o.id).set(o)}else{var a=data[k],i=a.findIndex(function(x){return x.id===o.id});if(i>=0)a[i]=o;else a.push(o);lsSave(k);renderAll()}}catch(e){toast("تعذر الحفظ (قد لا تملك صلاحية التعديل)");return false}return true}
-async function rm(k,id){if(!confirm("هل تريد الحذف؟"))return;try{if(cols[k]){await cols[k].doc(id).delete()}else{data[k]=data[k].filter(function(x){return x.id!==id});lsSave(k);renderAll()}}catch(e){toast("تعذر الحذف")}}
+async function rm(k,id){if(!confirm("هل تريد الحذف؟"))return;try{if(cols[k]){await cols[k].doc(id).delete();if(k==="p"&&cols.o)cols.o.doc(id).delete().catch(function(){})}else{data[k]=data[k].filter(function(x){return x.id!==id});if(k==="p")data.o=data.o.filter(function(x){return x.id!==id});lsSave(k);lsSave("o");renderAll()}}catch(e){toast("تعذر الحذف")}}
 function tab(t){T=t;$("pv").style.display=t==="p"?"":"none";$("cv").style.display=t==="c"?"":"none";$("tp").classList.toggle("on",t==="p");$("tc").classList.toggle("on",t==="c");$("addBtn").textContent=t==="p"?"＋ إضافة عقار":"＋ إضافة عميل";window.scrollTo(0,0)}
+function theme(){var r=document.documentElement,c=r.getAttribute("data-theme"),d=c?c==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.setAttribute("data-theme",d?"light":"dark")}
+function ownerOf(id){return data.o.find(function(x){return x.id===id})}
+function cname(id){var c=data.c.find(function(x){return x.id===id});return c?c.name:""}
 /* ---- properties ---- */
 function addCu(k,v){var d=document.createElement("div");d.className="cu";d.innerHTML='<input placeholder="اسم الصفة" class="ck"><input placeholder="القيمة" class="cvv"><button class="btn d sm" type="button">✕</button>';d.querySelector(".ck").value=k||"";d.querySelector(".cvv").value=v||"";d.querySelector("button").onclick=function(){d.remove()};$("custom").appendChild(d)}
-function openM(){$("ov").classList.add("on");if(!editId&&!$("custom").children.length)addCu()}
+function fillBuyer(){$("buyer").innerHTML='<option value="">— بدون —</option>'+data.c.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'}).join("")}
+function openM(){fillBuyer();if(editId){var o=data.p.find(function(x){return x.id===editId});$("buyer").value=(o&&o.buyer)||""}$("ov").classList.add("on");if(!editId&&!$("custom").children.length)addCu()}
 function closeM(){$("ov").classList.remove("on");resetF()}
-function resetF(){editId=null;imgs=[];drawTh();["name","loc","area","price","notes"].forEach(function(i){$(i).value=""});$("custom").innerHTML="";$("mt").textContent="إضافة عقار جديد";$("sv").textContent="حفظ العقار"}
+function resetF(){editId=null;imgs=[];drawTh();["name","loc","area","price","notes","ownN","ownP","comm"].forEach(function(i){$(i).value=""});$("custom").innerHTML="";$("mt").textContent="إضافة عقار جديد";$("sv").textContent="حفظ العقار"}
 async function save(){
  var name=$("name").value.trim();if(!name){toast("اكتب اسم العقار أولًا");return}
  var attrs=[];document.querySelectorAll("#custom .cu").forEach(function(r){var k=r.querySelector(".ck").value.trim(),v=r.querySelector(".cvv").value.trim();if(k)attrs.push({k:k,v:v})});
- var o={id:editId||("p"+Date.now()),type:$("type").value,name:name,loc:$("loc").value.trim(),area:parseFloat($("area").value)||0,price:parseFloat($("price").value)||0,status:$("status").value,attrs:attrs,imgs:imgs,notes:$("notes").value.trim(),ts:Date.now()};
- if(await put("p",o)){closeM();toast("تم الحفظ ✓")}
+ var old=editId?data.p.find(function(x){return x.id===editId}):null,id=editId||("p"+Date.now());
+ var o={id:id,type:$("type").value,name:name,loc:$("loc").value.trim(),area:parseFloat($("area").value)||0,price:parseFloat($("price").value)||0,status:$("status").value,attrs:attrs,imgs:imgs,notes:$("notes").value.trim(),comm:parseFloat($("comm").value)||0,buyer:$("buyer").value,fav:!!(old&&old.fav),ts:Date.now()};
+ if(await put("p",o)){
+  var on=$("ownN").value.trim(),op=$("ownP").value.trim();if(on||op||ownerOf(id))await put("o",{id:id,name:on,phone:op});
+  closeM();var n=revC(o).length;toast(n&&!old?"تم الحفظ ✓ — "+fmt(n)+" عميل مناسب لهذا العقار":"تم الحفظ ✓")}
 }
-function edit(id){var o=data.p.find(function(x){return x.id===id});if(!o)return;resetF();editId=id;$("type").value=o.type;$("name").value=o.name;$("loc").value=o.loc||"";$("area").value=o.area||"";$("price").value=o.price||"";$("status").value=o.status;$("notes").value=o.notes||"";(o.attrs||[]).forEach(function(a){addCu(a.k,a.v)});imgs=(o.imgs||[]).slice();drawTh();$("mt").textContent="تعديل العقار";$("sv").textContent="حفظ التعديل";openM()}
+function edit(id){var o=data.p.find(function(x){return x.id===id});if(!o)return;resetF();editId=id;$("type").value=o.type;$("name").value=o.name;$("loc").value=o.loc||"";$("area").value=o.area||"";$("price").value=o.price||"";$("status").value=o.status;$("notes").value=o.notes||"";$("comm").value=o.comm||"";var w=ownerOf(id);$("ownN").value=w?w.name||"":"";$("ownP").value=w?w.phone||"":"";(o.attrs||[]).forEach(function(a){addCu(a.k,a.v)});imgs=(o.imgs||[]).slice();drawTh();$("mt").textContent="تعديل العقار";$("sv").textContent="حفظ التعديل";openM()}
+function fav(id){var o=data.p.find(function(x){return x.id===id});if(!o)return;o.fav=!o.fav;put("p",o)}
 function drawTh(){$("th").innerHTML=imgs.map(function(u,i){return '<div style="background-image:url(\''+esc(safe(u))+'\')"><button type="button" onclick="rmImg('+i+')">✕</button></div>'}).join("")}
 function rmImg(i){imgs.splice(i,1);drawTh()}
 function shrink(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=assets?1400:640,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);var q=assets?0.82:0.6;c.toBlob(function(b){res({b:b,u:c.toDataURL("image/jpeg",q)})},"image/jpeg",q)};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(f)})}
@@ -213,73 +236,110 @@ async function addImgs(inp){var fs=Array.prototype.slice.call(inp.files),h=$("ih
   try{h.textContent="جاري المعالجة...";var s=await shrink(fs[n]);if(assets){var r=await assets.upload(s.b);imgs.push(r.url)}else imgs.push(s.u);drawTh()}catch(e){h.textContent="تعذر رفع الصورة";return}
  }
  h.textContent=""}
+function shareP(id){var o=data.p.find(function(x){return x.id===id});if(!o)return;
+ var t="🏠 "+o.name+" ("+o.type+" - "+o.status+")"+(o.loc?"\n📍 "+o.loc:"")+(o.area?"\n📐 "+o.area+" م²":"")+(o.price?"\n💰 "+fmt(o.price)+" جنيه":"")+(o.attrs||[]).map(function(x){return "\n• "+x.k+": "+x.v}).join("")+(o.notes?"\n📝 "+o.notes:"")+"\n\n"+location.href;
+ window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}
 function openD(id){cur=data.p.find(function(x){return x.id===id});if(!cur)return;gi=0;drawD();$("dv").classList.add("on")}
 function closeD(){$("dv").classList.remove("on")}
 function gal(d){var n=(cur.imgs||[]).length;gi=(gi+d+n)%n;drawD()}
 function drawD(){var o=cur,im=o.imgs||[];
  $("dm").innerHTML='<div class="mh"><h2>'+esc(o.name)+'</h2><button type="button" onclick="closeD()">✕</button></div>'
- +(im.length?'<div class="gal"><img src="'+esc(safe(im[gi]))+'" alt="">'+(im.length>1?'<button type="button" style="inset-inline-start:10px" onclick="gal(-1)">›</button><button type="button" style="inset-inline-end:10px" onclick="gal(1)">‹</button>':'')+'</div>'+(im.length>1?'<div class="th" style="padding:12px 20px 0;margin:0">'+im.map(function(u,i){return '<div style="cursor:pointer;opacity:'+(i===gi?1:0.55)+';background-image:url(\''+esc(safe(u))+'\')" onclick="gi='+i+';drawD()"></div>'}).join("")+'</div>':''):'')
+ +(im.length?'<div class="gal"><img src="'+esc(safe(im[gi]))+'" alt="">'+(im.length>1?'<button type="button" style="inset-inline-start:10px" onclick="gal(-1)">›</button><button type="button" style="inset-inline-end:10px" onclick="gal(1)">‹</button>':'')+'</div>'+(im.length>1?'<div class="th noprint" style="padding:12px 20px 0;margin:0">'+im.map(function(u,i){return '<div style="cursor:pointer;opacity:'+(i===gi?1:0.55)+';background-image:url(\''+esc(safe(u))+'\')" onclick="gi='+i+';drawD()"></div>'}).join("")+'</div>':''):'')
  +'<div class="mb">'+(o.price?'<div class="pr">'+fmt(o.price)+' <small>جنيه</small></div>':'')+'<div class="chips"><span class="chip s">'+esc(o.type)+'</span><span class="chip">'+esc(o.status)+'</span></div>'
  +(o.loc?'<div class="kv"><span>الموقع</span><b>'+esc(o.loc)+'</b></div>':'')+(o.area?'<div class="kv"><span>المساحة</span><b>'+fmt(o.area)+' م²</b></div>':'')
- +(o.attrs||[]).map(function(x){return '<div class="kv"><span>'+esc(x.k)+'</span><b>'+esc(x.v)+'</b></div>'}).join("")+(o.notes?'<div class="nt">📝 '+esc(o.notes)+'</div>':'')+'</div>'}
+ +(o.attrs||[]).map(function(x){return '<div class="kv"><span>'+esc(x.k)+'</span><b>'+esc(x.v)+'</b></div>'}).join("")+(o.notes?'<div class="nt">📝 '+esc(o.notes)+'</div>':'')
+ +'<div class="row noprint"><button class="btn p sm" type="button" onclick="window.print()">🖨 طباعة / PDF</button><button class="btn wa sm" type="button" onclick="shareP(\''+esc(o.id)+'\')">📤 مشاركة واتساب</button></div>'
+ +'<div class="pf">تصميم المهندس محمود سلامة</div></div>'}
 function clr(){["q","fType","fSt","fArea","fPrice"].forEach(function(i){$(i).value=""});renderP()}
-function mt(o,f){
+function mch(o,f){
  if(f.t&&o.type!==f.t)return false;if(f.s&&o.status!==f.s)return false;
  if(!isNaN(f.a)&&(o.area<f.a-20||o.area>f.a+20))return false;
  if(!isNaN(f.p)&&o.price>f.p)return false;
  if(f.q){var h=[o.name,o.loc,o.notes,o.type,o.status].concat((o.attrs||[]).map(function(x){return x.k+" "+x.v})).join(" ").toLowerCase();return f.q.split(/\s+/).every(function(w){return h.indexOf(w)>=0})}
  return true}
+function revC(o){if(o.status==="مباع"||o.status==="مؤجر")return[];return data.c.filter(function(c){if(c.status==="تم التعاقد"||c.status==="ملغي")return false;if(!(c.type||c.area||c.budget))return false;
+ return(!c.type||c.type===o.type)&&(!c.area||Math.abs(o.area-c.area)<=20)&&(!c.budget||!o.price||o.price<=c.budget)})}
+function goRev(id){cmId=id;$("cq").value="";$("cf").value="";tab("c");renderC()}
 function renderP(){
  var a=parseFloat($("fArea").value),f={q:$("q").value.trim().toLowerCase(),t:$("fType").value,s:$("fSt").value,a:a,p:parseFloat($("fPrice").value)},k=$("srt").value;
  $("rng").textContent=isNaN(a)?"":"📐 يعرض المساحات من "+fmt(Math.max(0,a-20))+" إلى "+fmt(a+20)+" م²";
- var r=data.p.filter(function(o){return mt(o,f)}).sort(function(x,y){if(k==="pa")return(x.price||0)-(y.price||0);if(k==="pd")return(y.price||0)-(x.price||0);if(k==="aa")return(x.area||0)-(y.area||0);if(k==="ad")return(y.area||0)-(x.area||0);return(y.ts||0)-(x.ts||0)});
+ var r=data.p.filter(function(o){return mch(o,f)}).sort(function(x,y){if(!!x.fav!==!!y.fav)return x.fav?-1:1;if(k==="pa")return(x.price||0)-(y.price||0);if(k==="pd")return(y.price||0)-(x.price||0);if(k==="aa")return(x.area||0)-(y.area||0);if(k==="ad")return(y.area||0)-(x.area||0);return(y.ts||0)-(x.ts||0)});
  $("cnt").textContent="النتائج: "+fmt(r.length)+" من "+fmt(data.p.length);
  $("list").innerHTML=r.length?r.map(function(o){
-  var ic=IC[o.type]||["🏠","#eee"],im=o.imgs||[];
-  return '<div class="it"><div class="cover" onclick="openD(\''+esc(o.id)+'\')">'+(im.length?'<div class="im" style="background-image:url(\''+esc(safe(im[0]))+'\')"></div><span class="ct">📷 '+im.length+'</span>':'<div class="no">'+ic[0]+'</div>')
+  var ic=IC[o.type]||["🏠","#eee"],im=o.imgs||[],id=esc(o.id),ow=canEdit?ownerOf(o.id):null,n=canEdit?revC(o).length:0;
+  return '<div class="it"><div class="cover" onclick="openD(\''+id+'\')">'+(im.length?'<div class="im" style="background-image:url(\''+esc(safe(im[0]))+'\')"></div><span class="ct">📷 '+im.length+'</span>':'<div class="no">'+ic[0]+'</div>')
+  +(canEdit?'<button class="star'+(o.fav?' on':'')+'" type="button" onclick="event.stopPropagation();fav(\''+id+'\')">★</button>':(o.fav?'<span class="star on">★</span>':''))
   +'<span class="bg '+(o.status==="للإيجار"?"r":(o.status==="مباع"||o.status==="مؤجر")?"x":"")+'">'+esc(o.status)+'</span>'+(o.price?'<span class="pp">'+fmt(o.price)+' ج.م</span>':'')+'</div>'
   +'<div class="ih"><div class="ic" style="background:'+ic[1]+'">'+ic[0]+'</div><div><h3>'+esc(o.name)+'</h3><small>'+(o.loc?'📍 '+esc(o.loc):esc(o.type))+'</small></div></div>'
   +'<div class="bd"><div class="chips"><span class="chip s">'+esc(o.type)+'</span></div>'
   +(o.area?'<div class="kv"><span>المساحة</span><b>'+fmt(o.area)+' م²</b></div>':'')
   +(o.price&&o.area?'<div class="kv"><span>سعر المتر</span><b>'+fmt(Math.round(o.price/o.area))+' جنيه</b></div>':'')
   +(o.attrs||[]).map(function(x){return '<div class="kv"><span>'+esc(x.k)+'</span><b>'+esc(x.v)+'</b></div>'}).join("")
+  +(canEdit&&o.buyer&&cname(o.buyer)?'<div class="kv"><span>العميل</span><b>👤 '+esc(cname(o.buyer))+'</b></div>':'')
+  +(canEdit&&o.comm&&o.price?'<div class="kv"><span>العمولة ('+esc(o.comm)+'%)</span><b>'+fmt(Math.round(o.price*o.comm/100))+' جنيه</b></div>':'')
   +(o.notes?'<div class="nt">📝 '+esc(o.notes)+'</div>':'')+'</div>'
-  +(canEdit?'<div class="ft"><button class="btn o sm" type="button" onclick="edit(\''+esc(o.id)+'\')">✏️ تعديل</button><button class="btn d sm" type="button" onclick="rm(\'p\',\''+esc(o.id)+'\')">🗑 حذف</button></div>':'')
-  +'</div>'}).join(""):'<div class="empty"><div>🔎</div>لا توجد عقارات مطابقة</div>';
+  +'<div class="ft"><button class="btn wa sm" type="button" onclick="shareP(\''+id+'\')">📤 مشاركة</button>'
+  +(canEdit?'<button class="btn o sm" type="button" onclick="edit(\''+id+'\')">✏️ تعديل</button>'+(n?'<button class="btn o sm" type="button" onclick="goRev(\''+id+'\')">👥 عملاء مناسبون ('+fmt(n)+')</button>':'')
+   +(ow&&dg(ow.phone)?'<a class="btn cl sm" href="tel:'+esc(dg(ow.phone))+'">📞 المالك</a><a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+esc(wa(ow.phone))+'">واتساب المالك</a>':'')
+   +'<button class="btn d sm" type="button" onclick="rm(\'p\',\''+id+'\')">🗑</button>':'')+'</div></div>'}).join(""):'<div class="empty"><div>🔎</div>لا توجد عقارات مطابقة</div>';
 }
 /* ---- clients ---- */
 function openC(){$("cov").classList.add("on")}
-function closeC(){$("cov").classList.remove("on");editC=null;["cn","cp","cre","car","cbu"].forEach(function(i){$(i).value=""});$("cty").value="";$("cst").value="جديد";$("cmt").textContent="إضافة عميل جديد";$("csv").textContent="حفظ العميل"}
+function closeC(){$("cov").classList.remove("on");editC=null;clog=[];drawLog();["cn","cp","cre","car","cbu","cfu","cln"].forEach(function(i){$(i).value=""});$("cty").value="";$("cst").value="جديد";$("cmt").textContent="إضافة عميل جديد";$("csv").textContent="حفظ العميل"}
+function drawLog(){$("clg").innerHTML=clog.map(function(l){return '<div class="lg"><b>'+dstr(l.t)+'</b> — '+esc(l.x)+'</div>'}).join("")}
+function addLog(){var v=$("cln").value.trim();if(!v)return;clog.unshift({t:Date.now(),x:v});$("cln").value="";drawLog()}
 async function saveC(){
  var n=$("cn").value.trim(),p=$("cp").value.trim();if(!n||!dg(p)){toast("اكتب اسم العميل ورقمه");return}
- var o={id:editC||("c"+Date.now()),name:n,phone:p,req:$("cre").value.trim(),type:$("cty").value,area:parseFloat($("car").value)||0,budget:parseFloat($("cbu").value)||0,status:$("cst").value,ts:Date.now()};
+ if($("cln").value.trim())addLog();
+ var o={id:editC||("c"+Date.now()),name:n,phone:p,req:$("cre").value.trim(),type:$("cty").value,area:parseFloat($("car").value)||0,budget:parseFloat($("cbu").value)||0,status:$("cst").value,fu:$("cfu").value,log:clog.slice(),ts:Date.now()};
  if(await put("c",o)){closeC();toast("تم حفظ العميل ✓")}
 }
-function editCl(id){var o=data.c.find(function(x){return x.id===id});if(!o)return;closeC();editC=id;$("cn").value=o.name;$("cp").value=o.phone;$("cre").value=o.req||"";$("cty").value=o.type||"";$("car").value=o.area||"";$("cbu").value=o.budget||"";$("cst").value=o.status;$("cmt").textContent="تعديل بيانات العميل";$("csv").textContent="حفظ التعديل";openC()}
-function avail(c){var f={t:c.type,a:c.area?c.area:NaN,p:c.budget?c.budget:NaN};return data.p.filter(function(o){return o.status!=="مباع"&&o.status!=="مؤجر"&&mt(o,f)})}
+function editCl(id){var o=data.c.find(function(x){return x.id===id});if(!o)return;closeC();editC=id;$("cn").value=o.name;$("cp").value=o.phone;$("cre").value=o.req||"";$("cty").value=o.type||"";$("car").value=o.area||"";$("cbu").value=o.budget||"";$("cst").value=o.status;$("cfu").value=o.fu||"";clog=(o.log||[]).slice();drawLog();$("cmt").textContent="تعديل بيانات العميل";$("csv").textContent="حفظ التعديل";openC()}
+function avail(c){var f={t:c.type,a:c.area?c.area:NaN,p:c.budget?c.budget:NaN};return data.p.filter(function(o){return o.status!=="مباع"&&o.status!=="مؤجر"&&mch(o,f)})}
 function match(id){var c=data.c.find(function(x){return x.id===id});if(!c)return;$("q").value="";$("fSt").value="";$("fType").value=c.type||"";$("fArea").value=c.area||"";$("fPrice").value=c.budget||"";tab("p");renderP();toast("عقارات مناسبة لـ "+c.name)}
+function goC(n){$("cq").value=n;$("cf").value="";cmId=null;tab("c");renderC()}
 function renderC(){
- var q=$("cq").value.trim().toLowerCase(),s=$("cf").value;
- var r=data.c.filter(function(c){return(!s||c.status===s)&&(!q||[c.name,c.phone,c.req,c.type].join(" ").toLowerCase().indexOf(q)>=0)}).sort(function(x,y){return(y.ts||0)-(x.ts||0)});
- $("ccnt").textContent="عدد العملاء: "+fmt(r.length)+" من "+fmt(data.c.length);
+ var q=$("cq").value.trim().toLowerCase(),s=$("cf").value,td=today(),rp=cmId?data.p.find(function(x){return x.id===cmId}):null,ids=rp?revC(rp).map(function(c){return c.id}):null;
+ var r=data.c.filter(function(c){return(!ids||ids.indexOf(c.id)>=0)&&(!s||c.status===s)&&(!q||[c.name,c.phone,c.req,c.type].join(" ").toLowerCase().indexOf(q)>=0)}).sort(function(x,y){var ax=x.fu&&x.fu<=td?0:1,ay=y.fu&&y.fu<=td?0:1;return ax-ay||(y.ts||0)-(x.ts||0)});
+ $("ccnt").innerHTML=(rp?'<b>عملاء مناسبون لـ "'+esc(rp.name)+'"</b> <button class="btn o sm" type="button" onclick="cmId=null;renderC()">✕ إلغاء الفلتر</button> ':'')+"عدد العملاء: "+fmt(r.length)+" من "+fmt(data.c.length);
  $("clist").innerHTML=r.length?r.map(function(c){
-  var n=avail(c).length,hasSpec=c.type||c.area||c.budget,w=wa(c.phone);
+  var n=avail(c).length,hasSpec=c.type||c.area||c.budget,w=wa(c.phone),act=c.status!=="تم التعاقد"&&c.status!=="ملغي",lt=c.fu&&act&&c.fu<td,l0=(c.log||[])[0];
   return '<div class="it"><div class="ih" style="padding-top:18px"><div class="av">'+esc((c.name||"?").trim().charAt(0))+'</div><div style="flex:1"><h3>'+esc(c.name)+'</h3><div class="ph">'+esc(c.phone)+'</div></div><span class="chip '+(SC[c.status]||"")+'">'+esc(c.status)+'</span></div>'
   +'<div class="bd">'+(c.req?'<div class="rq">'+esc(c.req)+'</div>':'')
-  +'<div class="chips">'+(c.type?'<span class="chip s">'+esc(c.type)+'</span>':'')+(c.area?'<span class="chip">'+fmt(c.area)+' م²</span>':'')+(c.budget?'<span class="chip">حتى '+fmt(c.budget)+' ج</span>':'')+'</div></div>'
+  +'<div class="chips">'+(c.type?'<span class="chip s">'+esc(c.type)+'</span>':'')+(c.area?'<span class="chip">'+fmt(c.area)+' م²</span>':'')+(c.budget?'<span class="chip">حتى '+fmt(c.budget)+' ج</span>':'')+(c.fu&&act?'<span class="chip" style="'+(lt?'color:var(--dg);border-color:var(--dg)':(c.fu===td?'color:var(--ac);border-color:var(--ac)':''))+'">📅 '+esc(c.fu)+(lt?' (متأخرة)':c.fu===td?' (اليوم)':'')+'</span>':'')+'</div>'
+  +(l0?'<div class="lg"><b>'+dstr(l0.t)+'</b> — '+esc(l0.x)+((c.log||[]).length>1?' <small>(+'+((c.log||[]).length-1)+')</small>':'')+'</div>':'')+'</div>'
   +'<div class="ft"><a class="btn cl sm" href="tel:'+esc(dg(c.phone))+'">📞 اتصال</a>'+(w?'<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+esc(w)+'">واتساب</a>':'')
   +(hasSpec?'<button class="btn o sm" type="button" onclick="match(\''+esc(c.id)+'\')">🔎 عقارات مناسبة ('+fmt(n)+')</button>':'')
-  +(canEdit?'<button class="btn o sm" type="button" onclick="editCl(\''+esc(c.id)+'\')">✏️</button><button class="btn d sm" type="button" onclick="rm(\'c\',\''+esc(c.id)+'\')">🗑</button>':'')+'</div></div>'}).join(""):'<div class="empty"><div>👥</div>لا يوجد عملاء بعد، اضغط "إضافة عميل" للبدء</div>';
+  +(canEdit?'<button class="btn o sm" type="button" onclick="editCl(\''+esc(c.id)+'\')">✏️</button><button class="btn d sm" type="button" onclick="rm(\'c\',\''+esc(c.id)+'\')">🗑</button>':'')+'</div></div>'}).join(""):'<div class="empty"><div>👥</div>لا يوجد عملاء</div>';
 }
+/* ---- overview ---- */
+function bars(m,t){var k=Object.keys(m).sort(function(a,b){return m[b]-m[a]}).slice(0,5),mx=k.length?m[k[0]]:1;return '<div><b style="font-size:14px">'+t+'</b><div class="bars">'+(k.length?k.map(function(x){return '<div class="rw"><span class="lb">'+esc(x)+'</span><span class="tr2"><i style="width:'+Math.round(m[x]/mx*100)+'%"></i></span><b>'+fmt(m[x])+'</b></div>'}).join(""):'<div class="nt">لا توجد بيانات</div>')+'</div></div>'}
+function renderAn(){var a={},b={};data.p.forEach(function(o){a[o.type]=(a[o.type]||0)+1;var l=(o.loc||"").split(/[-،,]/)[0].trim();if(l)b[l]=(b[l]||0)+1});$("an").innerHTML='<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">'+bars(a,"📊 العقارات حسب النوع")+bars(b,"📍 أكثر المناطق")+'</div>'}
+function renderAl(){
+ if(!canEdit){$("al").innerHTML="";return}
+ var td=today(),act=data.c.filter(function(c){return c.fu&&c.status!=="تم التعاقد"&&c.status!=="ملغي"}),l=act.filter(function(c){return c.fu<td}),t=act.filter(function(c){return c.fu===td});
+ function nm(a){return a.map(function(c){return '<a href="#" onclick="goC(\''+esc(c.name).replace(/'/g,"")+'\');return false" style="color:inherit;text-decoration:underline">'+esc(c.name)+'</a>'}).join("، ")}
+ $("al").innerHTML=(t.length?'<div class="al">⏰ متابعات اليوم ('+fmt(t.length)+'): '+nm(t)+'</div>':'')+(l.length?'<div class="al late">⚠️ متابعات متأخرة ('+fmt(l.length)+'): '+nm(l)+'</div>':'')}
 function renderAll(){
- var p=data.p;$("s1").textContent=fmt(p.length);
+ var p=data.p,mo=today().slice(0,7);$("s1").textContent=fmt(p.length);
  $("s2").textContent=fmt(p.filter(function(o){return o.status==="للبيع"}).length);
  $("s3").textContent=fmt(p.filter(function(o){return o.status==="للإيجار"}).length);
  var ar=p.filter(function(o){return o.area>0});$("s4").textContent=ar.length?fmt(Math.round(ar.reduce(function(x,o){return x+o.area},0)/ar.length)):"٠";
- $("s5").textContent=fmt(data.c.length);renderP();renderC()}
+ $("s5").textContent=fmt(data.c.length);
+ var cm=p.filter(function(o){return(o.status==="مباع"||o.status==="مؤجر")&&o.comm&&o.price&&new Date(o.ts).toISOString().slice(0,7)===mo}).reduce(function(x,o){return x+o.price*o.comm/100},0);$("s6").textContent=fmt(Math.round(cm));
+ renderAn();renderAl();renderP();renderC()}
+/* ---- export / backup ---- */
+async function saveFile(name,txt,mime){var b=new Blob([txt],{type:mime});try{var d=await claude.use("downloads");if(d){await d.save({filename:name,data:b});return}}catch(e){if(e&&e.code==="declined")return}
+ var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function csv(rows){return "\ufeff"+rows.map(function(r){return r.map(function(v){v=v==null?"":String(v);return '"'+v.replace(/"/g,'""')+'"'}).join(",")}).join("\r\n")}
+function ph(p){return p?'="'+p+'"':""}
+function expP(){var rows=[["النوع","الاسم","الموقع","المساحة","السعر","الحالة","العمولة %","العميل","اسم المالك","رقم المالك","الصفات","ملاحظات"]];data.p.forEach(function(o){var w=ownerOf(o.id)||{};rows.push([o.type,o.name,o.loc,o.area,o.price,o.status,o.comm||"",cname(o.buyer),w.name,ph(w.phone),(o.attrs||[]).map(function(x){return x.k+": "+x.v}).join(" | "),o.notes])});saveFile("العقارات-"+today()+".csv",csv(rows),"text/csv;charset=utf-8")}
+function expC(){var rows=[["الاسم","الرقم","الحالة","الطلب","النوع","المساحة","الميزانية","موعد المتابعة","آخر ملاحظة"]];data.c.forEach(function(c){var l=(c.log||[])[0];rows.push([c.name,ph(c.phone),c.status,c.req,c.type,c.area||"",c.budget||"",c.fu,l?dstr(l.t)+": "+l.x:""])});saveFile("العملاء-"+today()+".csv",csv(rows),"text/csv;charset=utf-8")}
+function backup(){saveFile("نسخة-احتياطية-"+today()+".json",JSON.stringify({p:data.p,c:data.c,o:data.o}),"application/json")}
+async function restore(inp){var f=inp.files[0];inp.value="";if(!f)return;try{var j=JSON.parse(await f.text());if(!confirm("سيتم دمج بيانات الملف مع بياناتك الحالية. متابعة؟"))return;var n=0,ks=["p","c","o"];for(var x=0;x<3;x++){var a=j[ks[x]];if(!Array.isArray(a))continue;for(var i=0;i<a.length;i++){if(a[i]&&a[i].id){await put(ks[x],a[i]);n++}}}toast("تم استرجاع "+fmt(n)+" سجل ✓")}catch(e){toast("الملف غير صالح")}}
 function share(){var u=location.href;if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast("تم نسخ الرابط ✓")},function(){prompt("انسخ الرابط:",u)})}else prompt("انسخ الرابط:",u)}
 (async function init(){
- lsLoad("p");lsLoad("c");renderAll();
+ lsLoad("p");lsLoad("c");lsLoad("o");renderAll();
  try{
   var db=await claude.use("db"),user=await claude.use("user");try{assets=await claude.use("assets")}catch(e){}
   if(db){
@@ -287,8 +347,10 @@ function share(){var u=location.href;if(navigator.clipboard){navigator.clipboard
    $("mode").textContent=canEdit?"☁️ البيانات محفوظة أونلاين":"عرض فقط";
    cols.p=db.collection("properties");
    cols.p.onSnapshot(function(sn){data.p=sn.docs.map(function(d){return d.data()});renderAll()},function(){cols.p=null;lsLoad("p");renderAll()});
-   if(canEdit){cols.c=db.collection("clients");cols.c.onSnapshot(function(sn){data.c=sn.docs.map(function(d){return d.data()});renderAll()},function(){cols.c=null;lsLoad("c");renderAll()})}
-   else{data.c=[];$("tc").style.display="none";$("s5w").style.display="none";$("addBtn").style.display="none";renderAll()}
+   if(canEdit){
+    cols.c=db.collection("clients");cols.c.onSnapshot(function(sn){data.c=sn.docs.map(function(d){return d.data()});renderAll()},function(){cols.c=null;lsLoad("c");renderAll()});
+    cols.o=db.collection("owners");cols.o.onSnapshot(function(sn){data.o=sn.docs.map(function(d){return d.data()});renderAll()},function(){cols.o=null;lsLoad("o");renderAll()})}
+   else{data.c=[];data.o=[];["tc","s5w","s6w","addBtn","tools"].forEach(function(i){$(i).style.display="none"});renderAll()}
    return}
  }catch(e){}
  $("mode").textContent="البيانات محفوظة على هذا المتصفح";
