@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدير العقارات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f5f3ee;--card:#fff;--tx:#101828;--mu:#667085;--pr:#0b1f3a;--on:#fff;--ac:#b8893b;--ac2:#f7efdc;--bd:#e7e2d6;--dg:#c0392b;--ok:#1b8a5a;--bl:#2f6fd6;--sh:0 1px 2px rgba(16,24,40,.05),0 10px 30px rgba(16,24,40,.06);--hd:linear-gradient(135deg,#0b1f3a,#173761)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1220;--card:#151e30;--tx:#eaeef6;--mu:#98a3b8;--pr:#8db8f0;--on:#0c1220;--ac:#e0b562;--ac2:#2b2416;--bd:#26324a;--dg:#ee7b70;--ok:#4cc38a;--bl:#6ea3f5;--sh:none;--hd:linear-gradient(135deg,#070c17,#12213a)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1220;--card:#151e30;--tx:#eaeef6;--mu:#98a3b8;--pr:#8db8f0;--on:#0c1220;--ac:#e0b562;--ac2:#2b2416;--bd:#26324a;--dg:#ee7b70;--ok:#4cc38a;--bl:#6ea3f5;--sh:none;--hd:linear-gradient(135deg,#070c17,#12213a)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.65}
+.w{max-width:1160px;margin:0 auto;padding:0 18px}
+header{background-image:radial-gradient(circle at 12% 30%,rgba(200,150,62,.3),transparent 42%),radial-gradient(circle at 92% 0,rgba(255,255,255,.1),transparent 40%),var(--hd);color:#fff;padding:30px 0 100px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#e0b562,#b8893b);display:grid;place-items:center;font-size:28px;box-shadow:0 8px 22px rgba(184,137,59,.45)}
+.brand h1{margin:0;font-size:28px;font-weight:900;letter-spacing:-.3px}.brand p{margin:2px 0 0;font-size:14px;opacity:.75}
+main{margin-top:-62px}
+.btn{padding:10px 20px;border:0;border-radius:12px;background:linear-gradient(135deg,#e0b562,#b8893b);color:#1a1405;font:inherit;font-weight:800;cursor:pointer;font-size:14px;transition:filter .15s,transform .1s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn.o{background:transparent;color:var(--pr);border:1px solid var(--bd);font-weight:700}.btn.o:hover{background:var(--ac2)}
+.btn.d{background:transparent;color:var(--dg);border:1px solid var(--bd);font-weight:700}
+.btn.p{background:var(--pr);color:var(--on)}.btn.wa{background:#1fa855;color:#fff}.btn.cl{background:var(--bl);color:#fff}
+.btn.sm{padding:6px 12px;font-size:12px;border-radius:10px}
+.tr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tabs{display:inline-flex;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:5px;box-shadow:var(--sh)}
+.tabs button{border:0;background:none;padding:9px 24px;border-radius:12px;font:inherit;font-weight:800;color:var(--mu);cursor:pointer;font-size:15px}
+.tabs button.on{background:var(--pr);color:var(--on)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.st{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:var(--sh);border:1px solid var(--bd);display:flex;align-items:center;gap:14px;position:relative;overflow:hidden}
+.st::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--ac)}
+.st i{font-style:normal;width:46px;height:46px;border-radius:14px;background:var(--ac2);display:grid;place-items:center;font-size:22px}
+.st b{display:block;font-size:24px;line-height:1.15;font-weight:800}.st span{font-size:12px;color:var(--mu)}
+.pane{background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--sh);border:1px solid var(--bd);margin-bottom:18px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{font-size:12px;color:var(--mu);display:block;margin-bottom:5px;font-weight:700}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 4px var(--ac2)}
+.sr{position:relative}.sr span{position:absolute;inset-inline-start:13px;top:34px;opacity:.5}.sr input{padding-inline-start:38px}
+.hint{font-size:12px;color:var(--ac);margin-top:8px;min-height:18px;font-weight:700}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:2px 0 14px;font-size:14px;color:var(--mu);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.it{background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;animation:fi .35s ease both;transition:transform .25s,box-shadow .25s}
+.it:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(16,24,40,.16)}
+.cover{height:210px;position:relative;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#173761,#0b1f3a)}
+.cover .im{position:absolute;inset:0;background:center/cover no-repeat;transition:transform .6s}.it:hover .im{transform:scale(1.07)}
+.cover .no{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;opacity:.5}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,14,26,.82),transparent 60%);pointer-events:none}
+.cover .ct,.cover .pp,.cover .bg{position:absolute;z-index:2}
+.cover .ct{inset-inline-start:14px;bottom:12px;background:rgba(8,14,26,.7);color:#fff;font-size:12px;padding:2px 11px;border-radius:20px;backdrop-filter:blur(4px)}
+.cover .pp{inset-inline-end:14px;bottom:8px;color:#fff;font-weight:900;font-size:21px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.cover .bg{inset-inline-end:12px;top:12px;font-size:12px;font-weight:800;padding:3px 13px;border-radius:20px;color:#fff;background:var(--ok)}
+.bg.r{background:var(--bl)!important}.bg.x{background:#6b7280!important}
+.ih{padding:14px 16px;display:flex;gap:12px;align-items:center}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;flex:none}
+.ih h3{margin:0;font-size:16px;font-weight:800;line-height:1.35}.ih small{color:var(--mu);font-size:13px}
+.bd{padding:0 16px 12px;flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{font-size:12px;padding:2px 11px;border-radius:20px;background:var(--bg);border:1px solid var(--bd);color:var(--mu);font-weight:700}
+.chip.s{background:var(--ac2);color:var(--ac);border-color:transparent}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--bd)}
+.kv span{color:var(--mu)}.kv b{font-weight:700}
+.nt{font-size:13px;color:var(--mu);margin-top:8px}
+.ft{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--bd);background:var(--bg)}
+.pr{font-size:22px;font-weight:900;color:var(--pr);margin-bottom:8px}.pr small{font-size:12px;font-weight:400;color:var(--mu)}
+.av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--pr),#2f6fd6);color:var(--on);display:grid;place-items:center;font-weight:900;font-size:19px;flex:none}
+.ph{direction:ltr;unicode-bidi:embed;font-weight:700;color:var(--pr);letter-spacing:.4px}
+.rq{background:var(--ac2);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0;border-inline-start:4px solid var(--ac)}
+.s-n{color:var(--bl)}.s-f{color:var(--ac)}.s-d{color:var(--ok)}.s-x{color:var(--mu)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:56px 10px;background:var(--card);border-radius:20px;border:1px dashed var(--bd)}
+.empty div{font-size:44px}
+.ov{position:fixed;inset:0;background:rgba(8,14,26,.6);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:22px 12px;z-index:50}
+.ov.on{display:flex}
+.md{background:var(--card);border-radius:22px;width:100%;max-width:660px;margin:auto;overflow:hidden;animation:fi .25s ease both}
+.mh{background:var(--hd);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.mh h2{margin:0;font-size:18px;font-weight:800}.mh button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+.mb{padding:20px}.mf{padding:14px 20px;border-top:1px solid var(--bd);display:flex;gap:8px;justify-content:flex-end}
+.cu{display:flex;gap:6px;margin-bottom:8px}
+.sec{font-weight:800;font-size:14px;margin:18px 0 8px;color:var(--pr)}
+.th{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.th div{position:relative;width:78px;height:78px;border-radius:12px;background:center/cover;border:1px solid var(--bd)}
+.th button{position:absolute;top:-6px;inset-inline-start:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--dg);color:#fff;cursor:pointer;font-size:12px}
+.gal{position:relative;background:#000;height:320px}.gal img{width:100%;height:100%;object-fit:contain}
+.gal button{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer;font-size:20px}
+.toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#0b1f3a;color:#fff;padding:11px 24px;border-radius:30px;font-size:14px;font-weight:600;z-index:99;opacity:0;transition:opacity .25s;pointer-events:none}.toast.on{opacity:1}
+footer{text-align:center;padding:30px 0 40px;color:var(--mu);font-size:14px}
+footer b{color:var(--ac);font-weight:800}
+.badge{display:inline-block;margin-top:10px;font-size:11px;padding:2px 12px;border-radius:20px;background:var(--bd)}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="brand"><div class="logo">🏢</div><div><h1>مدير العقارات</h1><p>أرشفة العقارات وإدارة العملاء في مكان واحد</p></div></div></div></header>
+
+<main class="w">
+<div class="tr">
+<div class="tabs"><button id="tp" class="on" type="button" onclick="tab('p')">🏠 العقارات</button><button id="tc" type="button" onclick="tab('c')">👥 العملاء</button></div>
+<button class="btn" id="addBtn" type="button" onclick="T==='p'?openM():openC()">＋ إضافة عقار</button>
+</div>
+
+<div class="stats">
+<div class="st"><i>📦</i><div><b id="s1">0</b><span>إجمالي العقارات</span></div></div>
+<div class="st"><i>🏷️</i><div><b id="s2">0</b><span>للبيع</span></div></div>
+<div class="st"><i>🔑</i><div><b id="s3">0</b><span>للإيجار</span></div></div>
+<div class="st"><i>📐</i><div><b id="s4">0</b><span>متوسط المساحة م²</span></div></div>
+<div class="st" id="s5w"><i>👥</i><div><b id="s5">0</b><span>العملاء</span></div></div>
+</div>
+
+<section id="pv">
+<div class="pane"><div class="g">
+<div class="sr" style="grid-column:span 2"><label>بحث شامل</label><span>🔍</span><input id="q" placeholder="اسم، موقع، أي صفة، ملاحظات..." oninput="renderP()"></div>
+<div><label>النوع</label><select id="fType" onchange="renderP()"><option value="">الكل</option><option>شقة</option><option>مبنى</option><option>أرض</option><option>فيلا</option><option>محل</option><option>مكتب</option></select></div>
+<div><label>الحالة</label><select id="fSt" onchange="renderP()"><option value="">الكل</option><option>للبيع</option><option>للإيجار</option><option>مباع</option><option>مؤجر</option></select></div>
+<div><label>المساحة م² (±20)</label><input id="fArea" type="number" min="0" placeholder="مثال: 150" oninput="renderP()"></div>
+<div><label>أقصى سعر</label><input id="fPrice" type="number" min="0" oninput="renderP()"></div>
+<div><label>الترتيب</label><select id="srt" onchange="renderP()"><option value="n">الأحدث</option><option value="pa">السعر: الأقل</option><option value="pd">السعر: الأعلى</option><option value="aa">المساحة: الأصغر</option><option value="ad">المساحة: الأكبر</option></select></div>
+</div><div class="hint" id="rng"></div></div>
+<div class="bar"><span id="cnt"></span><button class="btn o sm" type="button" onclick="clr()">مسح الفلاتر</button></div>
+<div class="cards" id="list"></div>
+</section>
+
+<section id="cv" style="display:none">
+<div class="pane"><div class="g"><div class="sr" style="grid-column:span 2"><label>بحث في العملاء</label><span>🔍</span><input id="cq" placeholder="الاسم، الرقم، الطلب..." oninput="renderC()"></div>
+<div><label>الحالة</label><select id="cf" onchange="renderC()"><option value="">الكل</option><option>جديد</option><option>متابعة</option><option>تم التعاقد</option><option>ملغي</option></select></div></div></div>
+<div class="bar"><span id="ccnt"></span></div>
+<div class="cards" id="clist"></div>
+</section>
+
+<footer>
+<div>تصميم المهندس <b>محمود سلامة</b></div>
+<div style="margin-top:10px"><button class="btn o sm" type="button" onclick="share()">📋 نسخ رابط الموقع</button></div>
+<span class="badge" id="mode"></span>
+</footer>
+</main>
+
+<div class="toast" id="toast"></div>
+<div class="ov" id="dv" onclick="if(event.target===this)closeD()"><div class="md" id="dm"></div></div>
+
+<div class="ov" id="ov" onclick="if(event.target===this)closeM()"><div class="md">
+<div class="mh"><h2 id="mt">إضافة عقار جديد</h2><button type="button" onclick="closeM()">✕</button></div>
+<div class="mb"><div class="g">
+<div><label>النوع</label><select id="type"><option>شقة</option><option>مبنى</option><option>أرض</option><option>فيلا</option><option>محل</option><option>مكتب</option></select></div>
+<div><label>الحالة</label><select id="status"><option>للبيع</option><option>للإيجار</option><option>مباع</option><option>مؤجر</option></select></div>
+<div style="grid-column:1/-1"><label>الاسم / العنوان المختصر *</label><input id="name" placeholder="مثال: شقة التجمع الخامس"></div>
+<div style="grid-column:1/-1"><label>الموقع</label><input id="loc" placeholder="المدينة - الحي"></div>
+<div><label>المساحة (م²)</label><input id="area" type="number" min="0"></div>
+<div><label>السعر</label><input id="price" type="number" min="0"></div>
+</div>
+<div class="sec">صفات إضافية</div><div id="custom"></div>
+<button class="btn o sm" type="button" onclick="addCu()">＋ إضافة صفة (الدور، الغرف، التشطيب...)</button>
+<div class="sec">صور العقار</div><div class="th" id="th"></div>
+<label class="btn o sm" style="display:inline-flex;width:auto;cursor:pointer;margin:0">📷 إضافة صور<input type="file" id="fi" accept="image/*" multiple hidden onchange="addImgs(this)"></label> <span class="hint" id="ih2"></span>
+<div class="sec">ملاحظات</div><textarea id="notes" rows="2"></textarea>
+</div>
+<div class="mf"><button class="btn o" type="button" onclick="closeM()">إلغاء</button><button class="btn p" type="button" id="sv" onclick="save()">حفظ العقار</button></div>
+</div></div>
+
+<div class="ov" id="cov" onclick="if(event.target===this)closeC()"><div class="md">
+<div class="mh"><h2 id="cmt">إضافة عميل جديد</h2><button type="button" onclick="closeC()">✕</button></div>
+<div class="mb"><div class="g">
+<div><label>اسم العميل *</label><input id="cn"></div>
+<div><label>رقم التليفون *</label><input id="cp" type="tel" dir="ltr" placeholder="01xxxxxxxxx"></div>
+<div><label>الحالة</label><select id="cst"><option>جديد</option><option>متابعة</option><option>تم التعاقد</option><option>ملغي</option></select></div>
+</div>
+<div class="sec">ما الذي يطلبه العميل؟</div>
+<textarea id="cre" rows="3" placeholder="مثال: شقة 3 غرف في التجمع، دور أرضي أو ثاني، تشطيب سوبر لوكس"></textarea>
+<div class="sec">مواصفات للمطابقة مع العقارات (اختياري)</div>
+<div class="g">
+<div><label>النوع المطلوب</label><select id="cty"><option value="">أي نوع</option><option>شقة</option><option>مبنى</option><option>أرض</option><option>فيلا</option><option>محل</option><option>مكتب</option></select></div>
+<div><label>المساحة التقريبية (م²)</label><input id="car" type="number" min="0"></div>
+<div><label>الميزانية القصوى</label><input id="cbu" type="number" min="0"></div>
+</div></div>
+<div class="mf"><button class="btn o" type="button" onclick="closeC()">إلغاء</button><button class="btn p" type="button" id="csv" onclick="saveC()">حفظ العميل</button></div>
+</div></div>
+
+<script>
+var data={p:[],c:[]},LSK={p:"re_items_v1",c:"re_clients_v1"},cols={p:null,c:null},T="p",editId=null,editC=null,canEdit=true,imgs=[],assets=null,gi=0,cur=null;
+var IC={"شقة":["🏠","#e3f0ff"],"مبنى":["🏢","#ece6ff"],"أرض":["🌴","#e2f5e9"],"فيلا":["🏡","#fff0dc"],"محل":["🛍️","#ffe6ea"],"مكتب":["💼","#e6f2f4"]};
+var SC={"جديد":"s-n","متابعة":"s-f","تم التعاقد":"s-d","ملغي":"s-x"};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(n){return Number(n).toLocaleString("ar-EG")}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2200)}
+function safe(u){return /^(data:image\/|\/_blob\/|https:\/\/)/.test(u)?u:""}
+function dg(p){return String(p||"").replace(/\D/g,"")}
+function wa(p){var d=dg(p);if(d.indexOf("00")===0)d=d.slice(2);else if(d.charAt(0)==="0")d="20"+d.slice(1);return d}
+function lsLoad(k){try{data[k]=JSON.parse(localStorage.getItem(LSK[k])||"[]")}catch(e){data[k]=[]}}
+function lsSave(k){try{localStorage.setItem(LSK[k],JSON.stringify(data[k]))}catch(e){}}
+async function put(k,o){try{if(cols[k]){await cols[k].doc(o.id).set(o)}else{var a=data[k],i=a.findIndex(function(x){return x.id===o.id});if(i>=0)a[i]=o;else a.push(o);lsSave(k);renderAll()}}catch(e){toast("تعذر الحفظ (قد لا تملك صلاحية التعديل)");return false}return true}
+async function rm(k,id){if(!confirm("هل تريد الحذف؟"))return;try{if(cols[k]){await cols[k].doc(id).delete()}else{data[k]=data[k].filter(function(x){return x.id!==id});lsSave(k);renderAll()}}catch(e){toast("تعذر الحذف")}}
+function tab(t){T=t;$("pv").style.display=t==="p"?"":"none";$("cv").style.display=t==="c"?"":"none";$("tp").classList.toggle("on",t==="p");$("tc").classList.toggle("on",t==="c");$("addBtn").textContent=t==="p"?"＋ إضافة عقار":"＋ إضافة عميل";window.scrollTo(0,0)}
+/* ---- properties ---- */
+function addCu(k,v){var d=document.createElement("div");d.className="cu";d.innerHTML='<input placeholder="اسم الصفة" class="ck"><input placeholder="القيمة" class="cvv"><button class="btn d sm" type="button">✕</button>';d.querySelector(".ck").value=k||"";d.querySelector(".cvv").value=v||"";d.querySelector("button").onclick=function(){d.remove()};$("custom").appendChild(d)}
+function openM(){$("ov").classList.add("on");if(!editId&&!$("custom").children.length)addCu()}
+function closeM(){$("ov").classList.remove("on");resetF()}
+function resetF(){editId=null;imgs=[];drawTh();["name","loc","area","price","notes"].forEach(function(i){$(i).value=""});$("custom").innerHTML="";$("mt").textContent="إضافة عقار جديد";$("sv").textContent="حفظ العقار"}
+async function save(){
+ var name=$("name").value.trim();if(!name){toast("اكتب اسم العقار أولًا");return}
+ var attrs=[];document.querySelectorAll("#custom .cu").forEach(function(r){var k=r.querySelector(".ck").value.trim(),v=r.querySelector(".cvv").value.trim();if(k)attrs.push({k:k,v:v})});
+ var o={id:editId||("p"+Date.now()),type:$("type").value,name:name,loc:$("loc").value.trim(),area:parseFloat($("area").value)||0,price:parseFloat($("price").value)||0,status:$("status").value,attrs:attrs,imgs:imgs,notes:$("notes").value.trim(),ts:Date.now()};
+ if(await put("p",o)){closeM();toast("تم الحفظ ✓")}
+}
+function edit(id){var o=data.p.find(function(x){return x.id===id});if(!o)return;resetF();editId=id;$("type").value=o.type;$("name").value=o.name;$("loc").value=o.loc||"";$("area").value=o.area||"";$("price").value=o.price||"";$("status").value=o.status;$("notes").value=o.notes||"";(o.attrs||[]).forEach(function(a){addCu(a.k,a.v)});imgs=(o.imgs||[]).slice();drawTh();$("mt").textContent="تعديل العقار";$("sv").textContent="حفظ التعديل";openM()}
+function drawTh(){$("th").innerHTML=imgs.map(function(u,i){return '<div style="background-image:url(\''+esc(safe(u))+'\')"><button type="button" onclick="rmImg('+i+')">✕</button></div>'}).join("")}
+function rmImg(i){imgs.splice(i,1);drawTh()}
+function shrink(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=assets?1400:640,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);var q=assets?0.82:0.6;c.toBlob(function(b){res({b:b,u:c.toDataURL("image/jpeg",q)})},"image/jpeg",q)};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(f)})}
+async function addImgs(inp){var fs=Array.prototype.slice.call(inp.files),h=$("ih2");inp.value="";
+ for(var n=0;n<fs.length;n++){
+  if(!assets&&imgs.length>=3){h.textContent="الحد الأقصى 3 صور في هذا الوضع";return}
+  if(imgs.length>=12){h.textContent="الحد الأقصى 12 صورة";return}
+  try{h.textContent="جاري المعالجة...";var s=await shrink(fs[n]);if(assets){var r=await assets.upload(s.b);imgs.push(r.url)}else imgs.push(s.u);drawTh()}catch(e){h.textContent="تعذر رفع الصورة";return}
+ }
+ h.textContent=""}
+function openD(id){cur=data.p.find(function(x){return x.id===id});if(!cur)return;gi=0;drawD();$("dv").classList.add("on")}
+function closeD(){$("dv").classList.remove("on")}
+function gal(d){var n=(cur.imgs||[]).length;gi=(gi+d+n)%n;drawD()}
+function drawD(){var o=cur,im=o.imgs||[];
+ $("dm").innerHTML='<div class="mh"><h2>'+esc(o.name)+'</h2><button type="button" onclick="closeD()">✕</button></div>'
+ +(im.length?'<div class="gal"><img src="'+esc(safe(im[gi]))+'" alt="">'+(im.length>1?'<button type="button" style="inset-inline-start:10px" onclick="gal(-1)">›</button><button type="button" style="inset-inline-end:10px" onclick="gal(1)">‹</button>':'')+'</div>'+(im.length>1?'<div class="th" style="padding:12px 20px 0;margin:0">'+im.map(function(u,i){return '<div style="cursor:pointer;opacity:'+(i===gi?1:0.55)+';background-image:url(\''+esc(safe(u))+'\')" onclick="gi='+i+';drawD()"></div>'}).join("")+'</div>':''):'')
+ +'<div class="mb">'+(o.price?'<div class="pr">'+fmt(o.price)+' <small>جنيه</small></div>':'')+'<div class="chips"><span class="chip s">'+esc(o.type)+'</span><span class="chip">'+esc(o.status)+'</span></div>'
+ +(o.loc?'<div class="kv"><span>الموقع</span><b>'+esc(o.loc)+'</b></div>':'')+(o.area?'<div class="kv"><span>المساحة</span><b>'+fmt(o.area)+' م²</b></div>':'')
+ +(o.attrs||[]).map(function(x){return '<div class="kv"><span>'+esc(x.k)+'</span><b>'+esc(x.v)+'</b></div>'}).join("")+(o.notes?'<div class="nt">📝 '+esc(o.notes)+'</div>':'')+'</div>'}
+function clr(){["q","fType","fSt","fArea","fPrice"].forEach(function(i){$(i).value=""});renderP()}
+function mt(o,f){
+ if(f.t&&o.type!==f.t)return false;if(f.s&&o.status!==f.s)return false;
+ if(!isNaN(f.a)&&(o.area<f.a-20||o.area>f.a+20))return false;
+ if(!isNaN(f.p)&&o.price>f.p)return false;
+ if(f.q){var h=[o.name,o.loc,o.notes,o.type,o.status].concat((o.attrs||[]).map(function(x){return x.k+" "+x.v})).join(" ").toLowerCase();return f.q.split(/\s+/).every(function(w){return h.indexOf(w)>=0})}
+ return true}
+function renderP(){
+ var a=parseFloat($("fArea").value),f={q:$("q").value.trim().toLowerCase(),t:$("fType").value,s:$("fSt").value,a:a,p:parseFloat($("fPrice").value)},k=$("srt").value;
+ $("rng").textContent=isNaN(a)?"":"📐 يعرض المساحات من "+fmt(Math.max(0,a-20))+" إلى "+fmt(a+20)+" م²";
+ var r=data.p.filter(function(o){return mt(o,f)}).sort(function(x,y){if(k==="pa")return(x.price||0)-(y.price||0);if(k==="pd")return(y.price||0)-(x.price||0);if(k==="aa")return(x.area||0)-(y.area||0);if(k==="ad")return(y.area||0)-(x.area||0);return(y.ts||0)-(x.ts||0)});
+ $("cnt").textContent="النتائج: "+fmt(r.length)+" من "+fmt(data.p.length);
+ $("list").innerHTML=r.length?r.map(function(o){
+  var ic=IC[o.type]||["🏠","#eee"],im=o.imgs||[];
+  return '<div class="it"><div class="cover" onclick="openD(\''+esc(o.id)+'\')">'+(im.length?'<div class="im" style="background-image:url(\''+esc(safe(im[0]))+'\')"></div><span class="ct">📷 '+im.length+'</span>':'<div class="no">'+ic[0]+'</div>')
+  +'<span class="bg '+(o.status==="للإيجار"?"r":(o.status==="مباع"||o.status==="مؤجر")?"x":"")+'">'+esc(o.status)+'</span>'+(o.price?'<span class="pp">'+fmt(o.price)+' ج.م</span>':'')+'</div>'
+  +'<div class="ih"><div class="ic" style="background:'+ic[1]+'">'+ic[0]+'</div><div><h3>'+esc(o.name)+'</h3><small>'+(o.loc?'📍 '+esc(o.loc):esc(o.type))+'</small></div></div>'
+  +'<div class="bd"><div class="chips"><span class="chip s">'+esc(o.type)+'</span></div>'
+  +(o.area?'<div class="kv"><span>المساحة</span><b>'+fmt(o.area)+' م²</b></div>':'')
+  +(o.price&&o.area?'<div class="kv"><span>سعر المتر</span><b>'+fmt(Math.round(o.price/o.area))+' جنيه</b></div>':'')
+  +(o.attrs||[]).map(function(x){return '<div class="kv"><span>'+esc(x.k)+'</span><b>'+esc(x.v)+'</b></div>'}).join("")
+  +(o.notes?'<div class="nt">📝 '+esc(o.notes)+'</div>':'')+'</div>'
+  +(canEdit?'<div class="ft"><button class="btn o sm" type="button" onclick="edit(\''+esc(o.id)+'\')">✏️ تعديل</button><button class="btn d sm" type="button" onclick="rm(\'p\',\''+esc(o.id)+'\')">🗑 حذف</button></div>':'')
+  +'</div>'}).join(""):'<div class="empty"><div>🔎</div>لا توجد عقارات مطابقة</div>';
+}
+/* ---- clients ---- */
+function openC(){$("cov").classList.add("on")}
+function closeC(){$("cov").classList.remove("on");editC=null;["cn","cp","cre","car","cbu"].forEach(function(i){$(i).value=""});$("cty").value="";$("cst").value="جديد";$("cmt").textContent="إضافة عميل جديد";$("csv").textContent="حفظ العميل"}
+async function saveC(){
+ var n=$("cn").value.trim(),p=$("cp").value.trim();if(!n||!dg(p)){toast("اكتب اسم العميل ورقمه");return}
+ var o={id:editC||("c"+Date.now()),name:n,phone:p,req:$("cre").value.trim(),type:$("cty").value,area:parseFloat($("car").value)||0,budget:parseFloat($("cbu").value)||0,status:$("cst").value,ts:Date.now()};
+ if(await put("c",o)){closeC();toast("تم حفظ العميل ✓")}
+}
+function editCl(id){var o=data.c.find(function(x){return x.id===id});if(!o)return;closeC();editC=id;$("cn").value=o.name;$("cp").value=o.phone;$("cre").value=o.req||"";$("cty").value=o.type||"";$("car").value=o.area||"";$("cbu").value=o.budget||"";$("cst").value=o.status;$("cmt").textContent="تعديل بيانات العميل";$("csv").textContent="حفظ التعديل";openC()}
+function avail(c){var f={t:c.type,a:c.area?c.area:NaN,p:c.budget?c.budget:NaN};return data.p.filter(function(o){return o.status!=="مباع"&&o.status!=="مؤجر"&&mt(o,f)})}
+function match(id){var c=data.c.find(function(x){return x.id===id});if(!c)return;$("q").value="";$("fSt").value="";$("fType").value=c.type||"";$("fArea").value=c.area||"";$("fPrice").value=c.budget||"";tab("p");renderP();toast("عقارات مناسبة لـ "+c.name)}
+function renderC(){
+ var q=$("cq").value.trim().toLowerCase(),s=$("cf").value;
+ var r=data.c.filter(function(c){return(!s||c.status===s)&&(!q||[c.name,c.phone,c.req,c.type].join(" ").toLowerCase().indexOf(q)>=0)}).sort(function(x,y){return(y.ts||0)-(x.ts||0)});
+ $("ccnt").textContent="عدد العملاء: "+fmt(r.length)+" من "+fmt(data.c.length);
+ $("clist").innerHTML=r.length?r.map(function(c){
+  var n=avail(c).length,hasSpec=c.type||c.area||c.budget,w=wa(c.phone);
+  return '<div class="it"><div class="ih" style="padding-top:18px"><div class="av">'+esc((c.name||"?").trim().charAt(0))+'</div><div style="flex:1"><h3>'+esc(c.name)+'</h3><div class="ph">'+esc(c.phone)+'</div></div><span class="chip '+(SC[c.status]||"")+'">'+esc(c.status)+'</span></div>'
+  +'<div class="bd">'+(c.req?'<div class="rq">'+esc(c.req)+'</div>':'')
+  +'<div class="chips">'+(c.type?'<span class="chip s">'+esc(c.type)+'</span>':'')+(c.area?'<span class="chip">'+fmt(c.area)+' م²</span>':'')+(c.budget?'<span class="chip">حتى '+fmt(c.budget)+' ج</span>':'')+'</div></div>'
+  +'<div class="ft"><a class="btn cl sm" href="tel:'+esc(dg(c.phone))+'">📞 اتصال</a>'+(w?'<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+esc(w)+'">واتساب</a>':'')
+  +(hasSpec?'<button class="btn o sm" type="button" onclick="match(\''+esc(c.id)+'\')">🔎 عقارات مناسبة ('+fmt(n)+')</button>':'')
+  +(canEdit?'<button class="btn o sm" type="button" onclick="editCl(\''+esc(c.id)+'\')">✏️</button><button class="btn d sm" type="button" onclick="rm(\'c\',\''+esc(c.id)+'\')">🗑</button>':'')+'</div></div>'}).join(""):'<div class="empty"><div>👥</div>لا يوجد عملاء بعد، اضغط "إضافة عميل" للبدء</div>';
+}
+function renderAll(){
+ var p=data.p;$("s1").textContent=fmt(p.length);
+ $("s2").textContent=fmt(p.filter(function(o){return o.status==="للبيع"}).length);
+ $("s3").textContent=fmt(p.filter(function(o){return o.status==="للإيجار"}).length);
+ var ar=p.filter(function(o){return o.area>0});$("s4").textContent=ar.length?fmt(Math.round(ar.reduce(function(x,o){return x+o.area},0)/ar.length)):"٠";
+ $("s5").textContent=fmt(data.c.length);renderP();renderC()}
+function share(){var u=location.href;if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast("تم نسخ الرابط ✓")},function(){prompt("انسخ الرابط:",u)})}else prompt("انسخ الرابط:",u)}
+(async function init(){
+ lsLoad("p");lsLoad("c");renderAll();
+ try{
+  var db=await claude.use("db"),user=await claude.use("user");try{assets=await claude.use("assets")}catch(e){}
+  if(db){
+   if(user){try{canEdit=await user.canEdit()}catch(e){canEdit=false}}
+   $("mode").textContent=canEdit?"☁️ البيانات محفوظة أونلاين":"عرض فقط";
+   cols.p=db.collection("properties");
+   cols.p.onSnapshot(function(sn){data.p=sn.docs.map(function(d){return d.data()});renderAll()},function(){cols.p=null;lsLoad("p");renderAll()});
+   if(canEdit){cols.c=db.collection("clients");cols.c.onSnapshot(function(sn){data.c=sn.docs.map(function(d){return d.data()});renderAll()},function(){cols.c=null;lsLoad("c");renderAll()})}
+   else{data.c=[];$("tc").style.display="none";$("s5w").style.display="none";$("addBtn").style.display="none";renderAll()}
+   return}
+ }catch(e){}
+ $("mode").textContent="البيانات محفوظة على هذا المتصفح";
+})();
+</script>
+</body>
+</html>
